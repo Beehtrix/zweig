@@ -1,5 +1,19 @@
 # Changelog
 
+# [1.1.0](https://github.com/jmetzz/zweig/compare/v1.0.3...v1.1.0) (2027-01-01)
+
+
+### Bug Fixes
+
+* **create:** keep .zweig ignored after git clean and failing hooks ([004373e](https://github.com/jmetzz/zweig/commit/004373e039beb43e94a8865920d9e8dde4cf8b52)), closes [#70](https://github.com/jmetzz/zweig/issues/70) [#71](https://github.com/jmetzz/zweig/issues/71)
+* **create:** rewrite an empty .zweig/.gitignoire ([457a671](https://github.com/jmetzz/zweig/commit/457a671b67155b1d2bddc61e63ce1e02661d35ef))
+
+
+### Features
+
+* **create:** default new worktrees to .zweig/worktrees ([d93ea81](https://github.com/jmetzz/zweig/commit/d93ea816c981ccbf72ca1ece9bf81c17e51d3ef3))
+* **create:** make .zweig ignore itself and document worktree locations ([20a97ec](https://github.com/jmetzz/zweig/commit/20a97eceabf44d377b38cc7aef0ab1aede162e9f))
+
 ## [1.0.3](https://github.com/jmetzz/zweig/compare/v1.0.2...v1.0.3) (2026-12-09)
 
 
