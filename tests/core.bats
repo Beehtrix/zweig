@@ -156,6 +156,21 @@ make_repo() {
     [ "$(grep -c zweig "$REPO/.git/info/exclude")" = 0 ]
 }
 
+@test "zg keeps .zweig/worktrees when a .worktrees directory appears later" {
+    make_repo
+    run "$ZG" create foo
+    [ "$status" -eq 0 ]
+    [ -d "$REPO/.zweig/worktrees/foo" ]
+    mkdir "$REPO/.worktrees"
+    # The older worktree is still found by name.
+    run "$ZG" switch foo
+    [ "$status" -eq 0 ]
+    run "$ZG" create bar
+    [ "$status" -eq 0 ]
+    [ -d "$REPO/.zweig/worktrees/bar" ]
+    [ ! -e "$REPO/.worktrees/bar" ]
+}
+
 @test "zg create keeps using a .worktrees symlink to a directory" {
     make_repo
     mkdir "$TEST_ROOT/elsewhere"

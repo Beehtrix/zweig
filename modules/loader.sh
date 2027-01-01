@@ -107,9 +107,14 @@ _zg_control_root="$(zg__control_root)" || _zg_root_rc=$?
 if ((_zg_wt_dir_explicit)); then
   : # explicit override wins
 elif ((_zg_root_rc == 0)); then
-  # A repo that already has a .worktrees directory (the old default) keeps it:
-  # nothing is ever moved. Any other repo uses .zweig/worktrees.
-  if [[ -d "$_zg_control_root/.worktrees" ]]; then
+  # A .zweig/worktrees directory wins when it exists: a .worktrees directory
+  # that appears later must not hide worktrees that already live there.
+  # Otherwise a repo that already has a .worktrees directory (the old default)
+  # keeps it: nothing is ever moved. Any other repo uses .zweig/worktrees.
+  if [[ -d "$_zg_control_root/.zweig/worktrees" ]]; then
+    _zg_wt_dir_default=1
+    ZWEIG_WORKTREE_DIR="$_zg_control_root/.zweig/worktrees"
+  elif [[ -d "$_zg_control_root/.worktrees" ]]; then
     ZWEIG_WORKTREE_DIR="$_zg_control_root/.worktrees"
   else
     _zg_wt_dir_default=1
